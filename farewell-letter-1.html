@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة وداع</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e6c0;
+    --ink: #1a1208;
+    --cream: #faf6ee;
+    --warm: #f0e6d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a1f0e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .page {
+    background: var(--cream);
+    max-width: 720px;
+    width: 100%;
+    position: relative;
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.3),
+      0 0 0 8px rgba(201,168,76,0.08),
+      0 30px 80px rgba(0,0,0,0.6),
+      0 10px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 1.2s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ornate border */
+  .border-outer {
+    padding: 6px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  }
+
+  .border-inner {
+    padding: 4px;
+    background: var(--cream);
+  }
+
+  .border-mid {
+    padding: 2px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-light) 100%);
+  }
+
+  .content {
+    background: var(--cream);
+    padding: 50px 55px 55px;
+    position: relative;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0.5;
+  }
+  .corner-tl { top: 12px; right: 12px; }
+  .corner-tr { top: 12px; left: 12px; transform: scaleX(-1); }
+  .corner-bl { bottom: 12px; right: 12px; transform: scaleY(-1); }
+  .corner-br { bottom: 12px; left: 12px; transform: scale(-1); }
+
+  .corner svg { width: 100%; height: 100%; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 28px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .ornament-top {
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin-bottom: 16px;
+    display: block;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .title {
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+
+  /* Letter body */
+  .letter-body {
+    color: #2d2010;
+    line-height: 2;
+  }
+
+  .greeting {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 24px;
+    text-align: right;
+  }
+
+  .paragraph {
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    text-align: justify;
+    color: #2d2010;
+  }
+
+  .paragraph.highlight {
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #1a1208;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.04));
+    border-right: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 28px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Divider */
+  .divider {
+    text-align: center;
+    margin: 30px 0;
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 12px;
+    opacity: 0.6;
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 35px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .closing-text {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .signature-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 25px;
+  }
+
+  .signature-line {
+    flex: 1;
+    text-align: center;
+  }
+
+  .signature-label {
+    font-size: 13px;
+    color: #8a7050;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .signature-name {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: var(--ink);
+    border-top: 1px solid rgba(201,168,76,0.4);
+    padding-top: 8px;
+    min-width: 160px;
+    display: inline-block;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .footer-ornament {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 6px;
+    opacity: 0.5;
+  }
+
+  .year-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 20px;
+    border: 1px solid rgba(201,168,76,0.4);
+    font-size: 13px;
+    color: #8a7050;
+    letter-spacing: 3px;
+    font-weight: 500;
+  }
+
+  /* Print button */
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 12px 24px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transition: all 0.2s;
+  }
+
+  .print-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(201,168,76,0.5);
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .print-btn { display: none; }
+    .page { box-shadow: none; }
+  }
+
+  @media (max-width: 600px) {
+    .content { padding: 35px 28px 40px; }
+    .title { font-size: 28px; }
+    .signature-area { flex-direction: column; gap: 20px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="border-outer">
+    <div class="border-inner">
+      <div class="border-mid">
+        <div class="content">
+
+          <!-- Corner ornaments -->
+          <div class="corner corner-tl">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 5 L55 5 L55 15 L15 15 L15 55 L5 55 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M5 5 L20 20" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
+              <circle cx="5" cy="5" r="3" fill="#c9a84c" opacity="0.6"/>
+              <circle cx="55" cy="5" r="2" fill="#c9a84c" opacity="0.4"/>
+              <circle cx="5" cy="55" r="2" fill="#c9a84c" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="corner corner-tr">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 5 L55 5 L55 15 L15 15 L15 55 L5 55 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <circle cx="5" cy="5" r="3" fill="#c9a84c" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="corner corner-bl">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 5 L55 5 L55 15 L15 15 L15 55 L5 55 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <circle cx="5" cy="5" r="3" fill="#c9a84c" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="corner corner-br">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 5 L55 5 L55 15 L15 15 L15 55 L5 55 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <circle cx="5" cy="5" r="3" fill="#c9a84c" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <!-- Header -->
+          <div class="header">
+            <span class="ornament-top">✦ ✦ ✦</span>
+            <h1 class="title">رسالة وداع</h1>
+            <p class="subtitle">من قلب إلى قلب ... في نهاية رحلة لن تُنسى</p>
+          </div>
+
+          <!-- Letter Body -->
+          <div class="letter-body">
+            <p class="greeting">أصدقائي الأعزاء ...</p>
+
+            <p class="paragraph">
+              اليوم، وأنا أضع القلم على آخر ورقة امتحان، أدرك أن ثمة فصلاً جميلاً من حياتي يُطوى للأبد.
+              أربع سنوات مرّت كلمحة البرق، حملت في طيّاتها ذكريات لا يسعها كلام، وضحكات لا تزال ترنّ في
+              أرجاء هذا المكان الذي صرنا نسمّيه — بكل افتخار — بيتنا الثاني.
+            </p>
+
+            <p class="paragraph highlight">
+              كم من ليلة سهرنا فيها نذاكر ونحن نضحك على كل شيء وعلى لا شيء،
+              وكم من صباح جاء بعده امتحان فواجهناه معاً بنفس واحد وقلب واحد.
+              كنتم دائماً السند، وكانت رفقتكم تُهوّن كل صعب.
+            </p>
+
+            <div class="divider">— ❧ —</div>
+
+            <p class="paragraph">
+              لكلٍّ منكم أثرٌ في روحي لن يُمحى. أنتم من علّمتموني أن الصداقة الحقيقية لا تقاس بالزمن،
+              بل بالمشاعر الصادقة والمواقف التي لا تُنسى. فيكم تعلّمت التضامن والعطاء،
+              وتعلّمت أن ضحكة صديق تُساوي كل الكتب والمراجع.
+            </p>
+
+            <p class="paragraph">
+              اليوم نخرج من هذه الأبواب وفي أيدينا شهاداتنا، لكنّ أثمن ما نحمله
+              هو ذكراكم وحبّكم المُختزن في أعمق زوايا القلب. قد تتفرّق بنا السبل
+              وتتباعد المسافات، غير أن أرواحنا ستبقى دائماً متعانقة في تلك الزاوية الصغيرة
+              من الحرم الجامعي حيث جمعنا الله أول مرة.
+            </p>
+
+            <p class="paragraph highlight">
+              أتمنى لكل واحد منكم مستقبلاً يليق بقدره، ونجاحاً يُسعد قلبه،
+              وحياةً ملأى بكل ما يشتهيه. لا تنسوني من دعواتكم،
+              فأنا دائماً سأحمل اسمكم في دعائي الصامت.
+            </p>
+
+            <p class="paragraph">
+              إلى اللقاء يا أعزّائي ... في محطات الحياة القادمة،
+              وفي قلبي ستبقون دائماً كما كنتم —
+              أجمل فصل في كتاب عمري.
+            </p>
+          </div>
+
+          <!-- Closing -->
+          <div class="closing">
+            <p class="closing-text">
+              مع أصدق المشاعر وأعمق التقدير<br>
+              <span style="color: var(--gold); font-size: 20px;">♡</span>
+            </p>
+
+            <div class="signature-area">
+              <div class="signature-line">
+                <p class="signature-label">التاريخ</p>
+                <span class="signature-name">١٩ مايو ٢٠٢٦</span>
+              </div>
+
+              <div style="width: 40px;"></div>
+
+              <div class="signature-line">
+                <p class="signature-label">التوقيع</p>
+                <span class="signature-name">أحمد عصام علي</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="footer">
+            <p class="footer-ornament">✦ ✦ ✦</p>
+            <div class="year-badge">٢٠٢٥ — ٢٠٢٦</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ طباعة الرسالة</button>
+
+</body>
+</html>
